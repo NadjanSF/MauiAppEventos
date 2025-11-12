@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+
+<!--
+    1. Fundo Gradiente: O Style 'ContentPage' foi alterado para usar
+       um 'LinearGradientBrush' escuro.
+    2. Texto Neon: O Style 'Header' (usado em 'Novo Evento') foi alterado
+       para ter 'TextColor' Dourado e um 'Shadow' (sombra) claro,
+       criando o efeito de brilho neon.
+    3. Dark Mode: Todos os outros estilos (Label, Entry, Button)
+       foram ajustados para terem texto claro, funcionando
+       corretamente no novo fundo escuro.
+-->
+
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Estilo da Página (com Fundo Gradiente) -->
+    <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+        <Setter Property="NavigationPage.HasNavigationBar" Value="False" />
+        <!-- O Gradiente "Chique" que você pediu -->
+        <Setter Property="Background">
+            <LinearGradientBrush EndPoint="0,1">
+                <GradientStop Color="{StaticResource DarkCharcoal}" Offset="0.1" />
+                <GradientStop Color="{StaticResource Black}" Offset="1.0" />
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+
+    <!-- Botão Principal (Dourado com texto preto) -->
+    <Style TargetType="Button">
+        <Setter Property="TextColor" Value="{StaticResource Black}"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="CornerRadius" Value="25" />
+        <Setter Property="HeightRequest" Value="50" />
+        <Setter Property="Padding" Value="14,10"/>
+    </Style>
+
+    <!-- Botão Secundário (Transparente com borda dourada) -->
+    <Style x:Key="SecondaryButton" TargetType="Button">
+        <Setter Property="TextColor" Value="{StaticResource Primary}"/>
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="BorderColor" Value="{StaticResource Primary}" />
+        <Setter Property="BorderWidth" Value="2" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="CornerRadius" Value="25" />
+        <Setter Property="HeightRequest" Value="50" />
+        <Setter Property="Padding" Value="14,10"/>
+    </Style>
+
+    <!-- Label Padrão (Texto claro) -->
+    <Style TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Gray900}" />
+    </Style>
+    
+    <!-- Entradas de Texto (Texto claro, fundo escuro) -->
+    <Style TargetType="Entry">
+        <Setter Property="TextColor" Value="{StaticResource Gray900}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource MediumDarkGray}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource Gray500}" />
+        <Setter Property="HeightRequest" Value="48" />
+        <!-- A linha 'CornerRadius' foi removida daqui -->
+    </Style>
+    
+    <!-- Seletores de Data (Texto claro) -->
+    <Style TargetType="DatePicker">
+        <Setter Property="TextColor" Value="{StaticResource Gray900}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource MediumDarkGray}" />
+        <Setter Property="HeightRequest" Value="48" />
+        <!-- A linha 'CornerRadius' foi removida daqui -->
+    </Style>
+
+    <!-- Frame (Fundo escuro, sem borda) -->
+    <Style TargetType="Frame">
+        <Setter Property="BackgroundColor" Value="{StaticResource Gray200}" />
+        <Setter Property="BorderColor" Value="Transparent" />
+        <Setter Property="CornerRadius" Value="8" /> <!-- Frames SUPORTAM CornerRadius, está OK -->
+        <Setter Property="HasShadow" Value="False" />
+    </Style>
+
+    <!-- TÍTULO NEON (Branco com Dourado Brilhante) -->
+    <Style x:Key="Header" TargetType="Label">
+        <Setter Property="FontSize" Value="32"/>
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{StaticResource Gold}" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <!-- O Efeito NEON que você pediu -->
+        <Setter Property="Shadow">
+            <Shadow Brush="{StaticResource LightGold}"
+                    Offset="0,0"
+                    Radius="15"
+                    Opacity="0.8" />
+        </Setter>
+    </Style>
+
+    <!-- Sub-título (Texto mais suave) -->
+    <Style x:Key="SubHeader" TargetType="Label">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="TextColor" Value="{StaticResource Gray600}" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+
+</ResourceDictionary>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppEventos.Views.CadastroEventoPage"
+             Title="Cadastro de Eventos">
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="30">
+
+            <!-- Cabeçalho -->
+            <Label 
+                Text="Novo Evento"
+                Style="{StaticResource Header}"
+                HorizontalOptions="Center" />
+
+            <Label 
+                Text="Preencha os dados para o cadastro"
+                Style="{StaticResource SubHeader}"
+                HorizontalOptions="Center" />
+
+            <!-- Formulário dentro de um Frame -->
+            <Frame>
+                <VerticalStackLayout Spacing="15">
+                    
+                    <Label Text="Nome do Evento" />
+                    <Entry x:Name="entryNome" Placeholder="Ex: Conferência de .NET" />
+
+                    <Label Text="Local do Evento" />
+                    <Entry x:Name="entryLocal" Placeholder="Ex: Centro de Convenções" />
+
+                    <!--
+                        O layout 'Grid' anterior estava a causar sobreposição
+                        dos campos (como visto no print).
+                        Mudei para um 'VerticalStackLayout' simples para garantir
+                        que todos os campos fiquem visíveis (um em cima do outro).
+                    -->
+                    <VerticalStackLayout Spacing="15">
+                        
+                        <!-- Data de Início -->
+                        <VerticalStackLayout>
+                            <Label Text="Data de Início" />
+                            
+                            <!-- Adicionado o 'DateSelected' que faltava
+                                para ligar ao C# e validar a data de término.
+                            -->
+                            <DatePicker x:Name="dpInicio" 
+                                        Format="dd/MM/yyyy" 
+                                        DateSelected="OnDpInicioDateSelected" />
+                        </VerticalStackLayout>
+                        
+                        <!-- Data de Término -->
+                        <VerticalStackLayout>
+                            <Label Text="Data de Término" />
+                            <DatePicker x:Name="dpTermino" Format="dd/MM/yyyy" />
+                        </VerticalStackLayout>
+
+                        <!-- Número de Participantes -->
+                        <VerticalStackLayout>
+                            <Label Text="Nº de Participantes" />
+                            <Entry x:Name="entryParticipantes" Keyboard="Numeric" Placeholder="0" />
+                        </VerticalStackLayout>
+
+                        <!-- Custo por Participante -->
+                        <VerticalStackLayout>
+                            <Label Text="Custo (por pessoa)" />
+                            <Entry x:Name="entryCusto" Keyboard="Numeric" Placeholder="0.00" />
+                        </VerticalStackLayout>
+                    
+                    </VerticalStackLayout> <!-- Fim do VerticalStackLayout corrigido -->
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Botão de Ação -->
+            <Button 
+                Text="Cadastrar Evento" 
+                Clicked="OnCadastrarClicked"
+                HorizontalOptions="Fill" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+    
+</ContentPage>

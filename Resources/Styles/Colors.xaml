@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+
+<!-- 
+    Este ficheiro foi modificado para criar um tema personalizado  (Escuro e Dourado).
+    As cores 'Primary' foram alteradas para Dourado.
+    As cores 'Gray' foram invertidas (de texto escuro para texto claro)
+    para funcionar num tema escuro (Dark Mode).
+-->
+
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Cores Personalizadas -->
+    <Color x:Key="Gold">#FFD700</Color>
+    <Color x:Key="LightGold">#FFFACD</Color> <!-- Dourado bem claro, quase branco -->
+    <Color x:Key="DarkCharcoal">#1E1E1E</Color> <!-- Cinza super escuro -->
+    <Color x:Key="MediumDarkGray">#333333</Color>
+
+    <!-- Cores do Tema (Invertidas para Dark Mode) -->
+    <Color x:Key="Primary">#FFD700</Color> <!-- Dourado como cor primária -->
+    <Color x:Key="Secondary">#FFD700</Color> <!-- Dourado -->
+
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+
+    <!-- Níveis de Cinza (Agora são claros, para o texto) -->
+    <Color x:Key="Gray900">#F5F5F5</Color> <!-- Texto principal (Quase Branco) -->
+    <Color x:Key="Gray600">#CCCCCC</Color> <!-- Texto secundário (Cinza Claro) -->
+    <Color x:Key="Gray500">#999999</Color> <!-- Texto do Placeholder (Cinza Médio) -->
+    <Color x:Key="Gray400">#CCCCCC</Color> <!-- Borda (Cinza Claro) -->
+
+    <!-- Fundo (Agora são escuros) -->
+    <Color x:Key="Gray200">#333333</Color> <!-- Fundo do Frame (Cinza Escuro Médio) -->
+    <Color x:Key="Gray100">#1E1E1E</Color> <!-- Fundo da Página (Cinza Super Escuro) -->
+
+</ResourceDictionary>

@@ -1,0 +1,17 @@
+# .gitignore para .NET MAUI
+
+## Pastas de Compilação (O "LIXO")
+[Bb]in/
+[Oo]bj/
+
+## Ficheiros do Visual Studio
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.suo
+
+## Ficheiros do SO
+*.[Ll]n[Kk]
+*.DS_Store
+Thumbs.db
